@@ -27,6 +27,7 @@
 | 17 | 源级确证：一般非平衡长时 (REC) 是 DHM 明确未做的真实缺口 | 直接扫 DHM 2408 正文：有同时间 cumulant 展开/recollision 计数，但无 two-time/multi-time/collision measure；§1.4.3 把 Fluctuations and large deviations 列为 future horizons | 20 min | VERIFIED（源级：2408 HTML 全文扫描 + 2503 对照） | `OPEN-TARGET.md` §8；`_dhm2408_scan.txt`（临时，已清） | 下一真实目标：把 DHM 长时 cumulant ansatz 推广到两时刻碰撞测度累积量，或把 BGSS 涨落理论推广到非平衡长时 |
 | 18 | 两时刻双标记 molecule 展开：按 DHM 记号写出 (REC) 的连接项 (DM) | 读 2408 §1.3/§2/§3 得 molecule=原子+键、recollision=回路秩、计数(1.23)、单 molecule 估计(1.24)；双标记连通 molecule 之和 = m2−m1⊗m1；剩余两技术点 | 30 min | DONE（改造完成；两技术点仍未逐项验证） | `TWO-TIME-MOLECULES.md`；`OPEN-TARGET.md` §9 | 逐项验证：接触原子入 molecule 积分框架、连通双标记子类的 ε^{υρ} 增益；随后 (DM) 随 (1.23)+(1.24) 闭合 |
 | 19 | 修正“连通=回路”错误：连接项拆为 ρ=0 树(真难点) 与 ρ≥1 环(DHM 已控)；接触原子=标准原子 | 粒子链路径≠环：ρ=0 树是主导连接项=两时刻记忆；ρ≥1 环被 ε^{υρ} 压制；接触迹正则性内嵌于 IN_M | 20 min | DONE（修正+收紧；ρ=0 树估计仍未证） | `TWO-TIME-MOLECULES.md` §3–5；`OPEN-TARGET.md` §9 | 唯一真目标：ρ=0 双标记树的求和估计 = 非平衡长时碰撞自协方差可积性 |
+| 20 | 阶段2：希尔伯特第六整体版图（已解决/未解决）文献核对 | 概率公理=Kolmogorov已解；稀薄硬球链=DHM已解(窄义)；量子Boltzmann未解/部分；Enskog稠密未解；相对论动理学未解；QM公理化部分；第二定律完全还原未解 | 35 min | DONE（版图表+文献核对） | `STAGE2-STATUS.md`；arXiv:2012.03813、量子/相对论综述 | 下一阶段候选：任选一个独立开放子方向（量子 Boltzmann / Enskog / 相对论动理学）单独攻坚 |
 
 ## 经验
 
@@ -58,5 +59,6 @@
 - 源级结论：DHM(2408) 的 cumulant 机器只做同一时刻 LLN，正文明确把 Fluctuations and large deviations 列为 future horizons；两时刻碰撞测度累积量 (REC) 是真实且被 DHM 自己标记为未做的缺口，不与 DHM 冲突也不被覆盖。
 - 两时刻双标记 molecule 是 DHM 记号的直接推广：不相连因子化为 m1⊗m1，相连即连接项 (DM)。(DM) 大概率继承 (1.23)+(1.24)，只剩“接触原子入框架”与“连通子类 ε^{υρ} 增益”两个技术点。
 - 重要修正：连通 ≠ 回路。ρ=0 树（粒子链路径）才是两时刻记忆的主导项，没有 ε^{υρ} 增益；ρ≥1 环才是 recollision，被 DHM 控制。接触原子=标准碰撞原子，接触迹正则性内嵌于 IN_M。真正唯一难点=ρ=0 双标记树求和。
+- 阶段2版图：(REC) 是稀薄硬球链上唯一缺新思想的点；量子 Boltzmann、稠密 Enskog、相对论动理学、第二定律完全还原是各自独立的开放子方向，不共享 molecule 机器。
 - 写“粒子 → 流体”时，必须同时写出极限次序、体积分数、函数空间、时间区间和解的类型；只写最终 PDE 会把条件藏在标题里。
 - 当前最长的严格链条是稀薄硬球气体，不是稠密液体、量子物理或全部物理学的公理化。宏观时间箭头是条件化系综与粗粒化极限的产物，不是牛顿方程的附加项。
