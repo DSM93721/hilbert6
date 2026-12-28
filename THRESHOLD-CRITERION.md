@@ -57,7 +57,9 @@ p-7 数值（0.47→1.96）仅对**外生** γ(t)=(1+t)^{-1/2} 成立；把它�
 ## 5. 状态与下一步
 
 - 时间轴：**已闭合**（p-9-a54ab7，slowclosure-b）：慢闭族不可由 DHM 硬球单轨线实现——λ(f(t))→λ0 最终 ≥λ0/2；R^d 唯一关闭机制=稀释 α=d≥2 可积。S=∅ ⇒ α* 不存在（判定树第 1 情形）。
-- 初值轴：数值检验①脚本 pseudo-f-gap.py 已就位（Rayleigh–Ritz Hermite Galerkin，d=2 硬盘线性化，自伴二次型），后台运行中；结果未定。
+- 初值轴：p-12 检验① SUPPORTED（数值）；p-14 逐点隙解析已证（λ(f)=min{μ₂,ν_min}>0）；一致下界 G1/G2 开放但被 bbridge S2 吸收（谱隙×θ-界×收敛）；数值残余：固定类内 λ≥0.40λ(M)（SUPPORT 弱-中）、aniso θ-混叠裁决待 nth=16 复跑。
 - p-7 复核：**SUPPORTED**（p-10-5af21b，verify-p7-c），三处证据修正（混叠、渐近 s 门槛、Kreiss 速率 γ^{-(m-1/2)}）。
-- 板：direction_error_open（e-3-955135），待新 goal_revision（p-11）。
-- 整合后：更新 CONSENSUS.md（已追加第三轮）、LAB.md、提交协商板。
+- 组件 (iii)：**闭合**（p-13，Rosenbrock 机制不可实现：数值域口径隙为负 + 固定规范生成元自伴非正）。
+- 组件 (ii)：**条件化闭合**（p-15 定理 A/B；缺口=(CP) 对一般 DHM 数据）。
+- 板：rev 19（p-13 test、p-14 plan、p-15 plan），活跃目标 g-p-11-45abd6 仍 provisional；下一步 = 收窄目标为「(CP) 判定 + R^d 一般数据 + θ-混叠裁决 + U→(REC') 翻译」的 goal_revision 或 plan。
+- 整合后：CONSENSUS.md 第四轮已追加；LAB.md 第 28 轮已记。

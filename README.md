@@ -16,6 +16,9 @@ This repository is a research note (H6-μ) on Hilbert’s sixth problem, restric
 - Along any global hard-sphere Boltzmann orbit the frozen dissipative gap satisfies λ(f(t)) → λ(M) = λ0 > 0: the slow-closure family γ ~ λ0(1+t)^{-α}, α∈(0,1), is NOT realizable by a single DHM orbit (operator-norm convergence lemma); the only genuine closure mechanism on R^d is dilution, rate α = d ≥ 2 (integrable).
 - The BGK-type time-dependent counterexample family is verified by an independent fresh review: phase-mixing transient growth survives with sup_{u,v} ‖U(u,v)‖_{H^m} = ∞ (alias-free numerics track the exact free-streaming value at 92–104%).
 - Sub-lemma (A) is numerically supported: inside the envelope class F(m,M,a,b,Q) all tested profiles have frozen gap ≥ λ(M) = 0.730; every λ→0 direction violates the upper or lower envelope, so the class conditions are necessary.
+- Round 4: the Rosenbrock mechanism (gap-positive non-normal transient growth) is NOT realizable along true DHM hard-sphere orbits — in the numerical-range norm the frozen generator is always skew-transport + self-adjoint dissipative + the orbit self-coupling ½Q(f,f)/f (proof-level, see ROSEN-REALIZABILITY.md).
+- Round 4: the non-autonomous bridge is conditionally closed — for DHM data (single-exponential upper envelope a=b=2β, no lower bound) with the class-preservation hypothesis (CP), U(t,s) is uniformly bounded on the conserved-mode complement and equal to Id on the conserved modes, so ‖U(t,s)‖ ≤ 1+C in the near-equilibrium regime (see BRIDGE.md, Theorem A/B).
+- Round 4: pointwise frozen gap proven analytically: λ(f) = min{μ₂(f), ν_min(f)} > 0 for every f in F (Carleman representation + Weyl essential spectrum, see APROOF.md); the uniform-in-class lower bound is absorbed into classical spectral gap × θ-bounds.
 
 ## What remains open
 
@@ -31,7 +34,7 @@ In the memory–dissipation form, the conjecture now reads
 Cov(C(t),C(s)) <= C ρ [ 1 + e^{-λ0(t-s)} + (1+t-s)^{-d/2} ]
 ```
 
-for near-equilibrium data and for the envelope class F. Its three remaining components are: (i) an analytic proof of the uniform frozen gap (A); (ii) the non-autonomous bridge (∂_t L absorbed by the gap / commutator bound S2) implying U(t,s) uniformly bounded; (iii) realizability of gap-positive non-normal transient growth (Rosenbrock mechanism) along true DHM orbits. Unconditional general non-equilibrium uniform bounds fail via: initial-family non-uniformity, R^d dilution (α = d ≥ 2), and (possibly) gap-positive non-normal growth.
+for near-equilibrium data and for the envelope class F. After round 4 the components stand as follows: (iii) closed (Rosenbrock mechanism unrealizable, p-13); (ii) conditionally closed (Theorem A/B under (CP), automatically satisfied near equilibrium; gap = (CP) for general DHM data); (i)/(A) pointwise gap proven and absorbed (p-14/p-15). The remaining open objects: (a) the ρ=0 tree memory term — translating the U(t,s) uniform bound into the collision-rate covariance bound (the last step of (REC′)); (b) (CP) for general DHM data (quantitative weighted convergence θ(t)→0); (c) R^d dilution rates and the constant condition (CC). Unconditional general non-equilibrium uniform bounds fail via: initial-family non-uniformity, R^d dilution (α = d ≥ 2), and gap-positive non-normal growth (unrealizable along true orbits).
 
 See OPEN-TARGET.md for the collision-tree form and THRESHOLD-CRITERION.md for the decision tree. The virial estimate gives only bounded total variation, which is not enough for J1 tightness (pulse counterexample in TIGHTNESS-NOTE.md).
 
@@ -45,6 +48,8 @@ See OPEN-TARGET.md for the collision-tree form and THRESHOLD-CRITERION.md for th
 - VERIFY-P7-FRESH.md — fresh independent review of the counterexample family (with corrections)
 - PSEUDO-F-GAP.md — numerical gap test of sub-lemma (A), with reproducible scripts
 - THRESHOLD-CRITERION.md — the threshold decision tree
+- ROSEN-REALIZABILITY.md / BRIDGE.md / APROOF.md — round-4 closure of the three components
+- PSEUDO-F-GAP-RESIDUAL.md — fixed-class extremal scan and the aniso alias ruling
 - STAGE2-STATUS.md / QUANTUM-BOLTZMANN.md / FORMAL.md / TIGHTNESS-NOTE.md — the larger H6 map and formalized chain
 - LAB.md — research loop and reusable lessons
 - VERIFY*.md — independent review packets and results
