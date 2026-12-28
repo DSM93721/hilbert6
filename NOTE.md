@@ -157,7 +157,7 @@ S_t(h_0)\ne\lambda S_t(f_0)+(1-\lambda)S_t(g_0).
 
 ## 7. 一句话结论
 
-目前可严格推进的是：**用柯尔莫哥洛夫测度论把概率写成初始系综，用前推得到线性演化，用关联控制与尺度极限得到玻尔兹曼方程，再在特定强解情形下得到流体方程**。这条链条对稀薄硬球气体已经很长且可核验；短时区间连经验测度的路径级涨落都已由 BGSS 严格刻画 [7][8]，长时区间的 LLN 已由 DHM 完成 [4][5]。仍未封闭的是：概率测度的选择、稠密物质、边界与奇异极限，以及 DHM 长时区间上碰撞测度二阶累积量/路径紧性的延长（即 (REC) 的长时版本）。该长时 (REC) 的碰撞树形式与可动手第一引理见 [OPEN-TARGET.md](<OPEN-TARGET.md>)。
+目前可严格推进的是：**用柯尔莫哥洛夫测度论把概率写成初始系综，用前推得到线性演化，用关联控制与尺度极限得到玻尔兹曼方程，再在特定强解情形下得到流体方程**。这条链条对稀薄硬球气体已经很长且可核验；短时区间连经验测度的路径级涨落都已由 BGSS 严格刻画 [7][8]，长时区间的 LLN 已由 DHM 完成 [4][5]。仍未封闭的是：概率测度的选择、稠密物质、边界与奇异极限，以及 DHM 长时区间上碰撞测度二阶累积量/路径紧性的延长（即 (REC) 的长时版本）。该长时 (REC) 的碰撞树形式与可动手第一引理见 [OPEN-TARGET.md](<OPEN-TARGET.md>)。按初态收紧后：(REC) 在平衡态长时已证 [10]，短时非平衡已证 [7][8]，唯一剩余格是**非平衡长时**（近平衡格为下一目标）。
 
 ## 参考
 
@@ -178,3 +178,5 @@ S_t(h_0)\ne\lambda S_t(f_0)+(1-\lambda)S_t(g_0).
 [8] T. Bodineau, I. Gallagher, L. Saint-Raymond, S. Simonella, “Statistical dynamics of a hard sphere gas: fluctuating Boltzmann equation and large deviations”, arXiv:2008.10403：<https://arxiv.org/abs/2008.10403>
 
 [9] R. Denlinger, “Virial estimates for hard spheres”, *Contemporary Mathematics* (AMS)，arXiv:1605.00607：<https://arxiv.org/abs/1605.00607>
+
+[10] T. Bodineau, I. Gallagher, L. Saint-Raymond, et al., “Long-time correlations for a hard-sphere gas at equilibrium”, arXiv:2012.03813：<https://arxiv.org/abs/2012.03813>
