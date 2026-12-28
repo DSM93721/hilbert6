@@ -1,0 +1,63 @@
+== Part A: exact reproduction of verify-adversarial2-transient2.py ==
+A0 H1(0)=0.145368 L2(0)=0.022678 sqrt(L2/H1)=0.3950 |k|=0.8322 dv=0.2222
+A s=0       tau= 1.000 gam(s)=1.00000 sqrt(H1/H1(0))=0.466 free-approx=1.329 exact-free=1.053 damp=0.4367
+A s=50      tau= 2.672 gam(s)=0.14003 sqrt(H1/H1(0))=0.882 free-approx=1.878 exact-free=1.331 damp=0.6911
+A s=500     tau= 4.731 gam(s)=0.04468 sqrt(H1/H1(0))=1.342 free-approx=2.555 exact-free=1.849 damp=0.8099
+A s=5000    tau= 8.409 gam(s)=0.01414 sqrt(H1/H1(0))=1.959 free-approx=3.764 exact-free=2.939 damp=0.8879
+A s=50000   tau=14.954 gam(s)=0.00447 sqrt(H1/H1(0))=2.034 free-approx=5.915 exact-free=5.016 damp=0.9353
+== Part B: original method (N=72, np.gradient) extended s ==
+B s=50000    tau=14.954 |k|*tau=12.444 sqrt(H1/H1(0))=2.034 exact-free=5.016 damp=0.9353
+B s=500000   tau=26.591 |k|*tau=22.129 sqrt(H1/H1(0))=1.783 exact-free=8.797 damp=0.9631
+B s=1e+06    tau=31.623 |k|*tau=26.315 sqrt(H1/H1(0))=1.848 exact-free=10.442 damp=0.9689
+== Part C: alias-free extended sequence (FFT spectral derivative) ==
+C N=144 dv=0.1111 kappa_max=pi/dv=28.27 H1(0)=1.88587 L2(0)=0.022678 sqrt(L2/H1)=0.1097
+C s=0        tau= 1.000 |k|*tau=0.832 sqrt(H1/H1(0))=0.322 exact-free=1.004 damp=0.4367
+C s=50       tau= 2.672 |k|*tau=2.224 sqrt(H1/H1(0))=0.568 exact-free=1.029 damp=0.6911
+C s=500      tau= 4.731 |k|*tau=3.937 sqrt(H1/H1(0))=0.444 exact-free=1.089 damp=0.8099
+C s=5000     tau= 8.409 |k|*tau=6.998 sqrt(H1/H1(0))=1.154 exact-free=1.261 damp=0.8879
+C s=50000    tau=14.954 |k|*tau=12.444 sqrt(H1/H1(0))=1.410 exact-free=1.692 damp=0.9353
+C s=500000   tau=26.591 |k|*tau=22.129 sqrt(H1/H1(0))=2.407 exact-free=2.625 damp=0.9631
+C s=1e+06    tau=31.623 |k|*tau=26.315 sqrt(H1/H1(0))=3.038 exact-free=3.054 damp=0.9689
+C N=256 dv=0.0625 kappa_max=pi/dv=50.27 H1(0)=1.88572 L2(0)=0.022678 sqrt(L2/H1)=0.1097
+C s=1e+07    tau=56.234 |k|*tau=46.796 sqrt(H1/H1(0))=5.427 exact-free=5.228 damp=0.9824
+== Part D: convergence audit (s=5000 and s=5e4) ==
+D s=5000    N=72   der=grad dt=0.02   sqrt(H1/H1(0))=1.959 exact-free=2.939 ratio/free=0.666
+D s=5000    N=72   der=fft  dt=0.02   sqrt(H1/H1(0))=1.280 exact-free=1.260 ratio/free=1.016
+D s=5000    N=144  der=grad dt=0.02   sqrt(H1/H1(0))=2.414 exact-free=2.914 ratio/free=0.828
+D s=5000    N=144  der=fft  dt=0.02   sqrt(H1/H1(0))=1.154 exact-free=1.261 ratio/free=0.916
+D s=5000    N=144  der=fft  dt=0.005  sqrt(H1/H1(0))=1.157 exact-free=1.261 ratio/free=0.918
+D s=5000    N=192  der=fft  dt=0.02   sqrt(H1/H1(0))=1.139 exact-free=1.261 ratio/free=0.904
+D s=50000   N=72   der=grad dt=0.02   sqrt(H1/H1(0))=2.034 exact-free=5.016 ratio/free=0.406
+D s=50000   N=72   der=fft  dt=0.02   sqrt(H1/H1(0))=1.717 exact-free=1.692 ratio/free=1.015
+D s=50000   N=144  der=grad dt=0.02   sqrt(H1/H1(0))=3.796 exact-free=4.969 ratio/free=0.764
+D s=50000   N=144  der=fft  dt=0.02   sqrt(H1/H1(0))=1.410 exact-free=1.692 ratio/free=0.833
+D s=50000   N=144  der=fft  dt=0.005  sqrt(H1/H1(0))=1.399 exact-free=1.692 ratio/free=0.827
+D s=50000   N=192  der=fft  dt=0.02   sqrt(H1/H1(0))=1.396 exact-free=1.692 ratio/free=0.825
+== Part E: gamma==0 (free transport) numeric vs exact sqrt(1+|k|^2 t^2 L2/H1) ==
+E N=72   der=grad s=5000     |k|*tau=6.998 numeric=2.1943 exact=2.9394 relerr=2.535e-01
+E N=144  der=fft  s=5000     |k|*tau=6.998 numeric=1.2979 exact=1.2605 relerr=2.966e-02
+E N=144  der=fft  s=1e+06    |k|*tau=26.315 numeric=3.1347 exact=3.0541 relerr=2.638e-02
+E N=256  der=fft  s=1e+07    |k|*tau=46.796 numeric=5.5238 exact=5.2284 relerr=5.650e-02
+== Part F1: 1D frozen resolvent-based Kreiss, Hermite basis orthonormal in L^2(e^{-v^2}) ==
+F1 gamma=1.000e+00 m=1: kappa=1.1231 kappa*gamma^1=1.1231 bestz=1.000e+00 kappa*gamma^0.5=1.1231 m=2: kappa=1.2628 kappa*gamma^2=1.2628 bestz=5.623e-01 kappa*gamma^1.5=1.2628
+F1 gamma=3.162e-01 m=1: kappa=1.1885 kappa*gamma^1=0.3759 bestz=5.623e-01 kappa*gamma^0.5=0.6684 m=2: kappa=2.1700 kappa*gamma^2=0.2170 bestz=1.778e-01 kappa*gamma^1.5=0.3859
+F1 gamma=1.000e-01 m=1: kappa=1.4463 kappa*gamma^1=0.1446 bestz=3.162e-01 kappa*gamma^0.5=0.4573 m=2: kappa=6.4454 kappa*gamma^2=0.0645 bestz=1.000e-01 kappa*gamma^1.5=0.2038
+F1 gamma=3.162e-02 m=1: kappa=1.9107 kappa*gamma^1=0.0604 bestz=1.000e-01 kappa*gamma^0.5=0.3398 m=2: kappa=11.9357 kappa*gamma^2=0.0119 bestz=1.000e-01 kappa*gamma^1.5=0.0671
+F1 gamma=1.000e-02 m=1: kappa=2.2218 kappa*gamma^1=0.0222 bestz=1.000e-01 kappa*gamma^0.5=0.2222 m=2: kappa=14.7691 kappa*gamma^2=0.0015 bestz=1.000e-01 kappa*gamma^1.5=0.0148
+F1 gamma=3.162e-03 m=1: kappa=2.3352 kappa*gamma^1=0.0074 bestz=1.000e-01 kappa*gamma^0.5=0.1313 m=2: kappa=15.8109 kappa*gamma^2=0.0002 bestz=1.000e-01 kappa*gamma^1.5=0.0028
+F1 gamma=1.000e-03 m=1: kappa=2.3727 kappa*gamma^1=0.0024 bestz=1.000e-01 kappa*gamma^0.5=0.0750 m=2: kappa=16.1558 kappa*gamma^2=0.0000 bestz=1.000e-01 kappa*gamma^1.5=0.0005
+== Part F2: 1D frozen transient sup_t ||T_gamma(t)||_{H^1} on non-hydro data (Strang, FFT deriv) ==
+F2 gamma=1e+00 sup||T_gamma(t)||_{H^1}=2.5250 at t=0.050  sup*gamma=2.5250  (t*~1/gamma=1)
+F2 gamma=1e-01 sup||T_gamma(t)||_{H^1}=2.6429 at t=0.050  sup*gamma=0.2643  (t*~1/gamma=10)
+F2 gamma=1e-02 sup||T_gamma(t)||_{H^1}=13.4220 at t=90.050  sup*gamma=0.1342  (t*~1/gamma=100)
+F2 gamma=1e-03 sup||T_gamma(t)||_{H^1}=194.3748 at t=570.050  sup*gamma=0.1944  (t*~1/gamma=1000)
+== Part G: Pi projection closure on truncated basis ==
+G idempotency err ||Pi^2-Pi||/||g|| = 2.278e-16
+G Gram matrix of hydro basis:
+G   +1.00e+00 -1.11e-16 -4.01e-17 -1.46e-16
+G   -1.11e-16 +1.00e+00 -4.93e-19 +1.11e-16
+G   -4.01e-17 -4.93e-19 +1.00e+00 +7.16e-17
+G   -1.46e-16 +1.11e-16 +7.16e-17 +1.00e+00
+G max ||Pi(basis_i)-basis_i|| = 1.988e-15
+G hydro basis {1,vx,vy,|v|^2} = exact BGK null space for Maxwellian mu=e^{-|v|^2} (algebraic projection, closed by construction)
+== TOTAL elapsed 438.5s ==

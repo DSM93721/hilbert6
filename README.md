@@ -1,0 +1,54 @@
+# Hilbert 6: a conditional axiomatization of the rarefied hard-sphere reduction
+
+This repository is a research note (H6-μ) on Hilbert’s sixth problem, restricted to the chain
+
+> Newtonian hard-sphere dynamics → Boltzmann–Grad limit → Boltzmann equation → fluid equations
+
+## What is proven
+
+- Probability enters deterministic mechanics as an initial ensemble; its pushforward along the flow is exact (Kolmogorov + Liouville).
+- Mechanics alone does not select the probability measure (explicit multiple-invariant-measure counterexample).
+- Fixed-time convergence of the normalized empirical measure to the Boltzmann solution follows from DHM’s Theorem 1 (s=1,2), with a variance identity and Chebyshev; the fixed-time mixture of two preparations is non-Dirac.
+- Finite-dimensional distributions are already obtained from fixed-time convergence + a union bound; multi-time correlations are not needed for FDD.
+- Short-time path-level tightness (and the full fluctuation theory) is covered by Bodineau–Gallagher–Saint-Raymond–Simonella.
+- Long-time LLN is covered by Deng–Hani–Ma.
+- Near-equilibrium memory kernel: Cov ≤ Cρ[1 + e^{-λ0τ} + (1+τ)^{-d/2}] (kinetic spectral gap, hydrodynamic tail, conserved-mode constant term).
+- Along any global hard-sphere Boltzmann orbit the frozen dissipative gap satisfies λ(f(t)) → λ(M) = λ0 > 0: the slow-closure family γ ~ λ0(1+t)^{-α}, α∈(0,1), is NOT realizable by a single DHM orbit (operator-norm convergence lemma); the only genuine closure mechanism on R^d is dilution, rate α = d ≥ 2 (integrable).
+- The BGK-type time-dependent counterexample family is verified by an independent fresh review: phase-mixing transient growth survives with sup_{u,v} ‖U(u,v)‖_{H^m} = ∞ (alias-free numerics track the exact free-streaming value at 92–104%).
+- Sub-lemma (A) is numerically supported: inside the envelope class F(m,M,a,b,Q) all tested profiles have frozen gap ≥ λ(M) = 0.730; every λ→0 direction violates the upper or lower envelope, so the class conditions are necessary.
+
+## What remains open
+
+The unique remaining estimate (REC′) is the collision-measure second-order factorial-moment bound, normalized by ρ:
+
+```
+sup_{u != v in [0, t_fin]} | m2(u,v) - m1(u) m1(v) | / ρ <= C
+```
+
+In the memory–dissipation form, the conjecture now reads
+
+```
+Cov(C(t),C(s)) <= C ρ [ 1 + e^{-λ0(t-s)} + (1+t-s)^{-d/2} ]
+```
+
+for near-equilibrium data and for the envelope class F. Its three remaining components are: (i) an analytic proof of the uniform frozen gap (A); (ii) the non-autonomous bridge (∂_t L absorbed by the gap / commutator bound S2) implying U(t,s) uniformly bounded; (iii) realizability of gap-positive non-normal transient growth (Rosenbrock mechanism) along true DHM orbits. Unconditional general non-equilibrium uniform bounds fail via: initial-family non-uniformity, R^d dilution (α = d ≥ 2), and (possibly) gap-positive non-normal growth.
+
+See OPEN-TARGET.md for the collision-tree form and THRESHOLD-CRITERION.md for the decision tree. The virial estimate gives only bounded total variation, which is not enough for J1 tightness (pulse counterexample in TIGHTNESS-NOTE.md).
+
+## Files
+
+- NOTE.md — main note, axioms, scope, references
+- PROOF.md / PATH.md / PATH-TIGHTNESS.md — fixed-time, path-level, and tightness reductions
+- COLLISION-MEASURE.md / OPEN-TARGET.md / TWO-TIME-MOLECULES.md — the precise open estimate in collision-tree language
+- MEMORY-DISSIPATION.md / SELF-CHECK.md / CONSENSUS.md — the memory–dissipation conjecture, self-check corrections, multi-agent consensus
+- SLOW-CLOSURE-REALIZABILITY.md — slow-closure family not realizable by DHM orbits
+- VERIFY-P7-FRESH.md — fresh independent review of the counterexample family (with corrections)
+- PSEUDO-F-GAP.md — numerical gap test of sub-lemma (A), with reproducible scripts
+- THRESHOLD-CRITERION.md — the threshold decision tree
+- STAGE2-STATUS.md / QUANTUM-BOLTZMANN.md / FORMAL.md / TIGHTNESS-NOTE.md — the larger H6 map and formalized chain
+- LAB.md — research loop and reusable lessons
+- VERIFY*.md — independent review packets and results
+- *.py / *.mjs / *.txt — reproducible numerics
+
+Primary sources: Hilbert (1900); Kolmogorov (1933); Lanford (1975); Deng–Hani–Ma (arXiv:2408.07818, arXiv:2503.01800); Bodineau–Gallagher–Saint-Raymond–Simonella (arXiv:2004.00311, arXiv:2008.10403, equilibrium long-time covariance arXiv:2012.03813); Mouhot (arXiv:math/0607538); Denlinger (arXiv:1605.00607); Wennberg (1997); Bobylev explicit solutions; Mouhot–Villani (Acta 2011).
+
