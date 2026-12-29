@@ -1,0 +1,7 @@
+name = "hilbert6-lean"
+version = "0.1.0"
+defaultTargets = ["Main"]
+
+[[lean_lib]]
+name = "Hilbert6"
+globs = ["*.lean"]
