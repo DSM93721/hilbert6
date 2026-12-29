@@ -1,5 +1,7 @@
 # 两时刻双标记碰撞树：DHM molecule 展开的直接推广
 
+> **第六轮引用修正（2026-12-29，gmol-1/grec-4 独立交叉确认）**：本文 §1 所引 DHM 编号有误——molecule=Def 6.9–6.12（非 Def 3.13–3.17）；计数=Prop 6.3 (6.7)：C^𝔛|logε|^{C*ρ̃}（非 (1.23)）；单 molecule 估计=Prop 6.17 (6.32)：τ^{𝔛/9}ε^{1/(12d)+4(C₁₄*)⁻¹ρ̃}（非 (1.24)）；ε 幂基线 1/(12d)、指数 ρ̃ 为复杂度（与回路秩等价）。另本文 §2/§5 的 O(ρ²ε^θ) 为旧口径，(REC') 归一为 O(ρ)（见 SELF-CHECK.md）。详细修正见 MOLECULE-2TIME.md 与 RECURSION-ORHO.md。
+
 本稿承接 DHM（[arXiv:2408.07818](https://arxiv.org/abs/2408.07818)）的 molecule/cumulant 记号，写出碰撞测度**两时刻二阶阶乘矩**的展开，并把它归约到“双标记连通 molecule”的计数。这是对 (REC) 的正式改造，不是另起炉灶。
 
 ## 1. DHM 的 molecule 记号（回顾）

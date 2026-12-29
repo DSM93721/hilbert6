@@ -22,6 +22,7 @@ This repository is a research note (H6-μ) on Hilbert’s sixth problem, restric
 - Round 5: the kinetic translation is closed — the linearized memory kernel γ_lin(t,s) = ⟨ℓ,U(t,s)Σℓ⟩ satisfies |γ_lin| ≤ Cρ[1+e^{-λ0τ}+(1+τ)^{-d/2}] in the near-equilibrium regime (TRANSLATE-REC.md); (REC′) now reduces to the single microscopic bridge G-T1 (ρ=0 two-tag molecule sum = γ_lin, proposition BP stated precisely).
 - Round 5: the class-preservation hypothesis (CP) is FALSE for general DHM data — explicit in-class counterexample (cold Gaussian body + far-shell comb, CP-VERDICT.md); the restricted regime is necessary. The R^d near-vacuum branch closes under corrected assumptions (D′)+(CC′) (RDIL-VERDICT.md).
 - Round 5: Lean 4.37.1 formalization started — P1–P3 of FORMAL.md compiled in the core library (0 errors, no sorry; formal-lean/Main.lean, LEAN-STATUS.md).
+- Round 6: the microscopic bridge G-T1 is fully prepared and its equilibrium instance is proven — contact atoms are standard DHM atoms (Jacobi verified), ρ≥1 loops are o(ρ) off-diagonal, and in equilibrium γ_ε → γ_lin = ρ⟨ℓ_M, e^{τL_M}Σ_Mℓ_M⟩ (Green–Kubo, matching 2012.03813). DHM citation corrections: molecules = Def 6.9–6.12, counting = Prop 6.3 (6.7), molecule bounds = Prop 6.17 (6.32). The single remaining open object is the non-equilibrium version of L3 (ρ=0 two-tag tree sum → γ_lin).
 
 ## What remains open
 
