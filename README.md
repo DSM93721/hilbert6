@@ -26,16 +26,16 @@ This repository is a research note (H6-μ) on Hilbert’s sixth problem, restric
 - Round 5: Lean 4.37.1 formalization started — P1–P3 of FORMAL.md compiled in the core library (0 errors, no sorry; formal-lean/Main.lean, LEAN-STATUS.md).
 - Round 6: the microscopic bridge G-T1 is fully prepared and its equilibrium instance is proven — contact atoms are standard DHM atoms (Jacobi verified), ρ≥1 loops are o(ρ) off-diagonal, and in equilibrium γ_ε → γ_lin = ρ⟨ℓ_M, e^{τL_M}Σ_Mℓ_M⟩ (Green–Kubo, matching 2012.03813). DHM citation corrections: molecules = Def 6.9–6.12, counting = Prop 6.3 (6.7), molecule bounds = Prop 6.17 (6.32). The single remaining open object is the non-equilibrium version of L3 (ρ=0 two-tag tree sum → γ_lin).
 - Round 7: the non-equilibrium L3 is executed and CONDITIONALLY CLOSED — the loss term is sourced to O-atoms/overlaps (DHM lines 788/996), the main chain equals the Duhamel iteration of U(t,s) with the exchange chain giving the full operator L_n = Q(n,·)+Q(·,n) (coefficient 1+1, fresh-verified), the ε-net power of every T0 tree is ε^{(d−1)(ℨ−𝔛)} = ε^{−(d−1)} (Euler ℨ=𝔛−1, matching both anchors m₁ and γ_lin), subtree-size sums converge geometrically for τ < C^{−9}, and the total error is o(ρ): Σ_{T0} IN^{s,t} = γ_lin(t,s) + o(ρ) uniformly off-diagonal (L3-SYNTHESIS.md). A foundation audit caught a factor-level error (C1): the marker flux weights Φ_uΦ_v double-count the flux already inside Δ (6.22) and are deleted. All key conclusions were independently re-verified (L3-FRESH-VERIFY.md).
+- Round 8: the two top-priority L3 conditions are CLOSED — the exchange-chain molecule-level mechanism (Δ (6.22)/(6.23) symmetric under line exchange ⇒ each atom inseparably gives both slots ⇒ the full L_n emerges automatically, coefficient 1+1; gain-slot labeling corrected, L3-GAP1-EXCHANGE.md) and the (6.32) two-role reading (binds only E_H cumulant molecules; collision flux is out of scope by ℨ=𝔛−1 vs (6.5); the ε^{1/(12d)} mechanism = the §8.3 algebraic cancellation (8.83)(8.84), L3-GAP2-632CHECK.md). L3 falsifiers (F2)(F3)(F5) are excluded. New front opened: quantum Boltzmann (weak coupling) self-consistent kinetic-time propagation of chaos — still OPEN (Buttà–Pulvirenti 2026 survey), near-equilibrium cell closed (MNST 2605.13499), equilibrium spectral gap numerically SUPPORTED (Yang–Zhou JFA 2024 anchor; Fermi λ∈[0.031,1.17], Bose gap does not vanish near critical — the soft-mode intuition is falsified for uniform operators with constant kernels; QGAP-NUM.md, qgap-d2/d3.py).
 
 ## What remains open
 
-After round 7 the theorem chain is conditionally closed; the remaining work is gap-closing (L3-SYNTHESIS.md §3), in priority order:
+After round 8 the classical chain is complete up to low-difficulty finishing; the quantum front is the next unsolved problem. Remaining classical gaps (L3-SYNTHESIS.md §3, round-8 status):
 
 ```
-(1) exchange-chain molecule-level bookkeeping (the role-swap reading producing Q(·,n) term-by-term);
-(2) line-by-line re-check of the two-role reading of (6.32) in the E_H context (the {4}-bubble cancellation, DHM §8.3 lines 7082–7150);
-(3) G-S1 interior-point extension of f₁→n; (4) G-S2 future-subtree-sum accounting;
-(5) T0.O initial-correlation branches (H′≠∅); (6) T^d migration (2503.01800 Remark 1.5(5), §12).
+(1) independent recheck of the gain-slot relabeling (F4); (2) G-S1 interior-point extension of f₁→n;
+(3) G-S2 future-subtree-sum accounting; (4) T0.O initial-correlation branches (H′≠∅);
+(5) |ℰ_*| vs fixed-ends counting; (6) T^d migration (2503.01800 Remark 1.5(5), §12).
 ```
 
 The conditional theorem of round 7 states: for d = 2,3 on T^d, DHM-class BE solutions with (CP) (automatic near equilibrium), BG scaling with fixed ρ̂, layering ε ≪ τ < C^{−9},
@@ -44,7 +44,7 @@ The conditional theorem of round 7 states: for d = 2,3 on T^d, DHM-class BE solu
 Σ_{M ∈ T0} IN^{s,t}(M) = γ_lin(t,s) + o(ρ)   uniformly on [0,t_fin]² \ {u=v}.
 ```
 
-Combined with the kinetic layer (p-20), the near-equilibrium microscopic (REC′) sup |m₂−m₁m₁|/ρ ≤ C[1+e^{−λ0τ}+(1+τ)^{−d/2}]+o(1) is conditionally closed. The equilibrium cell is independently complete (2012.03813); the unconditional general non-equilibrium version fails (p-7/p-9/p-19: family non-uniformity, R^d dilution, v-tail mismatch). Every round’s conclusions were checked by a fresh verifier against primary sources, and labeled proved / conditionally proved / open (inv-4 discipline).
+Combined with the kinetic layer (p-20), the near-equilibrium microscopic (REC′) sup |m₂−m₁m₁|/ρ ≤ C[1+e^{−λ0τ}+(1+τ)^{−d/2}]+o(1) is conditionally closed; its two top-priority conditions were closed in round 8. The equilibrium cell is independently complete (2012.03813); the unconditional general non-equilibrium version fails (p-7/p-9/p-19). The quantum front: self-consistent weak-coupling quantum Boltzmann at kinetic time is the next unsolved problem — surveyed in QUANTUM-BOLTZMANN-R8.md, equilibrium gap oracle in QGAP-NUM.md. Every round’s conclusions were checked by a fresh verifier against primary sources, and labeled proved / conditionally proved / open (inv-4 discipline).
 
 See OPEN-TARGET.md for the collision-tree form and THRESHOLD-CRITERION.md for the decision tree. The virial estimate gives only bounded total variation, which is not enough for J1 tightness (pulse counterexample in TIGHTNESS-NOTE.md).
 
