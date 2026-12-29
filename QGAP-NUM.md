@@ -20,7 +20,7 @@
 
 ## §1 L_ρ 显式形式与文献出处
 
-**锚文献**：Tong Yang, Yu-Long Zhou, *An explicit coercivity estimate of the linearized quantum Boltzmann operator without angular cutoff*, J. Funct. Anal. **286** (2024) 110197；arXiv:[2212.03531](https://arxiv.org/abs/2212.03531)（HTML: [arxiv.org/html/2212.03531](https://arxiv.org/html/2212.03531)）。补充：sciencedirect [S0022123623003543](https://www.sciencedirect.com/science/article/abs/pii/S0022123623003543)。
+**锚文献**：Tong Yang, Yu-Long Zhou, *An explicit coercivity estimate of the linearized quantum Boltzmann operator without angular cutoff*, J. Funct. Anal. **286** (2024) 110197；arXiv:[2212.03531](https://arxiv.org/abs/2212.03531)（HTML: [arxiv.org/html/2212.03531](https://arxiv.org/html/2212.03531)）。**第九轮引用修正**：原"补充"链接 sciencedirect S0022123623003543 经核实为 Wang–Ren, JFA 284(1) 109737（2023，硬球 Fermi 全局良态，非 coercivity 文献），与本文数值锚无关，数值锚以 2212.03531 全文逐式核对为准（QUANTUM-STABILITY-LIT.md §1 条目 13/14）。
 
 ### 1.1 平衡态与线性化变量（文献式 1.28/1.32/1.33）
 

@@ -55,17 +55,13 @@ P0 的**骨架正确**（从精确累积量公式 (6.18) 到 (2M) 的双标记�
 
 ## §2 因子审计逐项
 
-### (i) 前因子幂次 —— 正确（含继承文档一处记号 slip）
+### (i) 前因子幂次 —— 正确（含继承文档一处记号 slip；**第九轮 C3 定性反转**）
 
 - DHM (6.20)（行 5045）：IN(𝕄,𝒬′)=ε^{−(d−1)|F|_{p\r}}∫…
 - P0：ε^{−(d−1)(|ℰ*|−2|ℳ|)}，ℰ* = bonds ∪ free ends（Prop 7.9 (7.3) 明示："ℰ* is the set of all bonds and free ends"）。
-- Prop 7.4 (7.1)（行 5535）：|ℳ|=ℨ，|ℰ|=2ℨ+𝔛+|H|（ℰ = 全部边，含 fixed ends）。
-- 由 fixed ends 恰为 |H| 个（根粒子顶固定端），ℰ* = ℰ∖{fixed ends}，故
-  \[
-  |\mathcal E_*|-2|\mathcal M|=(2\mathfrak Z+\mathfrak X+|H|-|H|)-2\mathfrak Z=\mathfrak X=|F|_{p\setminus r}.
-  \]
-  **P0 的指数 = 𝔛 = |F|_{p\r}，与 (6.20) 逐字一致（对 full molecule（H=∅）成立；第八轮限定，L3-GAP2-632CHECK.md §4）**。
-- **C3**：MOLECULE-2TIME.md D5 写 "\|ℰ*\|−2\|ℳ\|=𝔛+|H|" 是把 ℰ 误写为 ℰ*；正确是 \|ℰ\|−2\|ℳ\|=𝔛+|H|（(7.1)）。**第八轮补充**：行 7153 原文对一般 molecule 为 |ℰ*|−2|ℳ|=𝔛+|H|（ℰ* 与 fixed ends 的精确计数差异来源见 L3-GAP2-632CHECK.md §6.1，未闭合）；碰撞通量语境 H=∅ 下两式一致 = 𝔛，C1 结论不受影响。
+- Prop 7.4 (7.1)（行 5535）：|ℳ|=ℨ，|ℰ|=2ℨ+𝔛+|H|。
+- **第九轮反转（L3-TAILS.md §1，行号级）**：行 7153 逐字 "the value of |ℰ_*|−2|ℳ| = **𝔛+|H|** … invariant under deleting O-atoms and cutting"；行 5528 逐字 "the total number of particle lines (**and the total number of bottom free ends**) equals 𝔛+|H|"。⇒ ℰ 与 ℰ_*（未切割 molecule）均**不含**根线 top ends（它们不是积分变量，(7.4)），free ends = 全部 𝔛+|H| 条粒子线的 bottom ends。故 |ℰ_*|−2|ℳ| = 𝔛+|H|（一般 molecule）；H=∅（full）时 = 𝔛。**P0 旧版"fixed ends 恰为 |H| 个、ℰ_*=ℰ∖{fixed ends}"两个等号均错；C3 对 D5 的裁决反转（D5 原写正确），P0 的"对一般 molecule 也成立"只在 H=∅ 成立。**
+- 碰撞通量语境（H=∅，双标记钉时）两式一致 = 𝔛 = |F|_{p\r}，C1 结论与 ε^{−(d−1)} 净幂主公式零扰动。
 
 ### (ii) 通量权重 Φ —— **错误（C1，核心）**
 
