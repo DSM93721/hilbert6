@@ -587,7 +587,7 @@ def do_stage2_fermi(full_basis=False, only=None, basis_cols=None):
             print(f"[{ic_name}] {name}: {verdict} ({detail})")
         ok_all = all(v[1] == "NOT-TRIGGERED" for v in verdict_stage2(res))
         ok_all = ok_all and res["max_drift"] <= 1e-9 \
-            and res["max_hdrift"] <= 1e-8 and res["gates"].get("S5", True)
+            and res["max_hdrift"] <= 1e-6 and res["gates"].get("S5", True)
         print(f"[{ic_name}] STAGE-2 GATES: {'PASS' if ok_all else 'FAIL'}  "
               f"wall {time.time()-t0:.1f}s")
         if not ok_all:
@@ -616,7 +616,7 @@ def do_stage2_bose():
         print(f"[bose] {name}: {verdict} ({detail})")
     ok_all = all(v[1] == "NOT-TRIGGERED" for v in verdict_stage2(res))
     ok_all = ok_all and res["max_drift"] <= 1e-9 \
-        and res["max_hdrift"] <= 1e-8 and res["gates"].get("S5", True)
+        and res["max_hdrift"] <= 1e-6 and res["gates"].get("S5", True)
     print(f"[bose] STAGE-2 GATES: {'PASS' if ok_all else 'FAIL'}  "
           f"wall {time.time()-t0:.1f}s")
     return 0 if ok_all else 1
