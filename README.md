@@ -4,6 +4,8 @@ This repository is a research note (H6-μ) on Hilbert’s sixth problem, restric
 
 > Newtonian hard-sphere dynamics → Boltzmann–Grad limit → Boltzmann equation → fluid equations
 
+中文简介：本仓库是希尔伯特第六问题（H6-μ）的研究笔记：把“概率进入确定性力学→动力学极限→流体方程”的稀薄硬球链条写成带显式公理、极限次序与缺口标注的条件化定理链。经过七轮多智能体协商：近平衡记忆核 Cov(C(t),C(s)) ≤ Cρ[1+e^{−λ₀τ}+(1+τ)^{−d/2}] 的动理学层与微观层（ρ=0 双标记树 molecule 和 = γ_lin 的 DHM 级恒等）均已条件化闭合，平衡态格独立完整；无条件一般非平衡版已被证伪；剩余缺口（交换链 molecule 级记账、G-S1/G-S2 等）已精确列出。每轮结论均经 fresh 独立验证者重读原源复核，并按“已证/条件已证/未证”三分落盘。
+
 ## What is proven
 
 - Probability enters deterministic mechanics as an initial ensemble; its pushforward along the flow is exact (Kolmogorov + Liouville).
@@ -23,22 +25,26 @@ This repository is a research note (H6-μ) on Hilbert’s sixth problem, restric
 - Round 5: the class-preservation hypothesis (CP) is FALSE for general DHM data — explicit in-class counterexample (cold Gaussian body + far-shell comb, CP-VERDICT.md); the restricted regime is necessary. The R^d near-vacuum branch closes under corrected assumptions (D′)+(CC′) (RDIL-VERDICT.md).
 - Round 5: Lean 4.37.1 formalization started — P1–P3 of FORMAL.md compiled in the core library (0 errors, no sorry; formal-lean/Main.lean, LEAN-STATUS.md).
 - Round 6: the microscopic bridge G-T1 is fully prepared and its equilibrium instance is proven — contact atoms are standard DHM atoms (Jacobi verified), ρ≥1 loops are o(ρ) off-diagonal, and in equilibrium γ_ε → γ_lin = ρ⟨ℓ_M, e^{τL_M}Σ_Mℓ_M⟩ (Green–Kubo, matching 2012.03813). DHM citation corrections: molecules = Def 6.9–6.12, counting = Prop 6.3 (6.7), molecule bounds = Prop 6.17 (6.32). The single remaining open object is the non-equilibrium version of L3 (ρ=0 two-tag tree sum → γ_lin).
+- Round 7: the non-equilibrium L3 is executed and CONDITIONALLY CLOSED — the loss term is sourced to O-atoms/overlaps (DHM lines 788/996), the main chain equals the Duhamel iteration of U(t,s) with the exchange chain giving the full operator L_n = Q(n,·)+Q(·,n) (coefficient 1+1, fresh-verified), the ε-net power of every T0 tree is ε^{(d−1)(ℨ−𝔛)} = ε^{−(d−1)} (Euler ℨ=𝔛−1, matching both anchors m₁ and γ_lin), subtree-size sums converge geometrically for τ < C^{−9}, and the total error is o(ρ): Σ_{T0} IN^{s,t} = γ_lin(t,s) + o(ρ) uniformly off-diagonal (L3-SYNTHESIS.md). A foundation audit caught a factor-level error (C1): the marker flux weights Φ_uΦ_v double-count the flux already inside Δ (6.22) and are deleted. All key conclusions were independently re-verified (L3-FRESH-VERIFY.md).
 
 ## What remains open
 
-The unique remaining estimate (REC′) is the collision-measure second-order factorial-moment bound, normalized by ρ:
+After round 7 the theorem chain is conditionally closed; the remaining work is gap-closing (L3-SYNTHESIS.md §3), in priority order:
 
 ```
-sup_{u != v in [0, t_fin]} | m2(u,v) - m1(u) m1(v) | / ρ <= C
+(1) exchange-chain molecule-level bookkeeping (the role-swap reading producing Q(·,n) term-by-term);
+(2) line-by-line re-check of the two-role reading of (6.32) in the E_H context (the {4}-bubble cancellation, DHM §8.3 lines 7082–7150);
+(3) G-S1 interior-point extension of f₁→n; (4) G-S2 future-subtree-sum accounting;
+(5) T0.O initial-correlation branches (H′≠∅); (6) T^d migration (2503.01800 Remark 1.5(5), §12).
 ```
 
-In the memory–dissipation form, the conjecture now reads
+The conditional theorem of round 7 states: for d = 2,3 on T^d, DHM-class BE solutions with (CP) (automatic near equilibrium), BG scaling with fixed ρ̂, layering ε ≪ τ < C^{−9},
 
 ```
-Cov(C(t),C(s)) <= C ρ [ 1 + e^{-λ0(t-s)} + (1+t-s)^{-d/2} ]
+Σ_{M ∈ T0} IN^{s,t}(M) = γ_lin(t,s) + o(ρ)   uniformly on [0,t_fin]² \ {u=v}.
 ```
 
-for near-equilibrium data and for the envelope class F. After round 4 the components stand as follows: (iii) closed (Rosenbrock mechanism unrealizable, p-13); (ii) conditionally closed (Theorem A/B under (CP), automatically satisfied near equilibrium; gap = (CP) for general DHM data); (i)/(A) pointwise gap proven and absorbed (p-14/p-15). The remaining open objects: (a) the ρ=0 tree memory term — translating the U(t,s) uniform bound into the collision-rate covariance bound (the last step of (REC′)); (b) (CP) for general DHM data (quantitative weighted convergence θ(t)→0); (c) R^d dilution rates and the constant condition (CC). Unconditional general non-equilibrium uniform bounds fail via: initial-family non-uniformity, R^d dilution (α = d ≥ 2), and gap-positive non-normal growth (unrealizable along true orbits).
+Combined with the kinetic layer (p-20), the near-equilibrium microscopic (REC′) sup |m₂−m₁m₁|/ρ ≤ C[1+e^{−λ0τ}+(1+τ)^{−d/2}]+o(1) is conditionally closed. The equilibrium cell is independently complete (2012.03813); the unconditional general non-equilibrium version fails (p-7/p-9/p-19: family non-uniformity, R^d dilution, v-tail mismatch). Every round’s conclusions were checked by a fresh verifier against primary sources, and labeled proved / conditionally proved / open (inv-4 discipline).
 
 See OPEN-TARGET.md for the collision-tree form and THRESHOLD-CRITERION.md for the decision tree. The virial estimate gives only bounded total variation, which is not enough for J1 tightness (pulse counterexample in TIGHTNESS-NOTE.md).
 
